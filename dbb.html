@@ -416,4 +416,4 @@ let hcT;$('bh').onclick=()=>{hist();show('hist')};$('hb').onclick=()=>show('menu
 $('hc').onclick=()=>{const b=$('hc');if(b.dataset.s){if(htab)S.th=[];else S.hist=[];save();hist();b.textContent='Clear history';delete b.dataset.s;clearTimeout(hcT)}else{b.dataset.s=1;b.textContent='Tap again to confirm';hcT=setTimeout(()=>{b.textContent='Clear history';delete b.dataset.s},3000)}};
 upd();
 })();
-</script><script>(function(){if(parent===window)return;var m=document.getElementById("menu");if(!m)return;var b=document.createElement("button");b.textContent="â† All games";b.style.marginTop="6px";b.onclick=function(){parent.postMessage("hub-home","*")};m.appendChild(b);})();</script></body></html>
+</script><script>(function(){if(parent===window)return;var m=document.getElementById("menu");if(!m)return;var b=document.createElement("button");b.textContent="\u2190 All games";b.style.marginTop="6px";b.onclick=function(){parent.postMessage("hub-home","*")};m.appendChild(b);})();</script></body></html>
