@@ -11,7 +11,7 @@ Four quick sports games for the browser, all in one place. Pick a game from the 
 | 🏏 **Gully Cricket** | 3D street cricket. Chase the target before mummy calls you home. |
 | 🎯 **Drinks Break Cricket** | Flick the ball onto the scoring board. Play a friend or the bot. |
 | 🏸 **Drinks Break Badminton** | Rally against the bot, win coins and take on the tournament. |
-| 🏐 **Drinks Break Volleyball** | Beach 2v2 or indoor 3 vs 3. Pass, set, spike and block with one tap. |
+| 🏐 **Drinks Break Volleyball** | Beach 2v2 or indoor 3 vs 3 with stickman players. Tap to pass, set and block; swipe to serve and spike. |
 
 ### Volleyball quick guide
 
@@ -26,6 +26,7 @@ Four quick sports games for the browser, all in one place. Pick a game from the 
 - **Super Spike:** good touches fill the power bar. When it's full, your next spike is unblockable and goes at full power.
 - **Rules:** rally scoring, win by 2, up to 3 touches per side and no player touches twice in a row. Beach sets go to 21 and 3 vs 3 sets go to 25, with a deciding set to 15.
 - **Dives:** when a ball is just out of reach, your player throws themselves at it.
+- **Players:** animated stickman sprites with frames for standing, ready, receiving, running, jumping, spiking, serving and blocking. Your team wears the kit colour you pick in the Store and the bot team wears blue.
 - **Beach court:** waves wash up the shore, seagulls fly overhead and the palm trees sway.
 
 Coins and settings are saved in your browser, so each device keeps its own progress.
