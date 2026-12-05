@@ -19,7 +19,8 @@ Four quick sports games for the browser, all in one place. Pick a game from the 
 - **Serving:** choose **Float** (safe), **Jump float** (the ball wobbles) or **Jump serve** (power). Tap the other team's court to aim, then tap again when the **SERVE** ring closes. On a keyboard, keys 1, 2 and 3 pick the serve.
 - **Super Spike:** good touches fill the power bar. When it's full, your next spike is unblockable and goes at full power.
 - **Rules:** rally scoring, win by 2, up to 3 touches per side and no player touches twice in a row. Beach sets go to 21 and 3 vs 3 sets go to 25, with a deciding set to 15.
-- Slow-motion spikes can be turned off in **Options**.
+- **Dives:** when a ball is just out of reach, your player throws themselves at it.
+- **Beach court:** waves wash up the shore, seagulls fly overhead and the palm trees sway.
 
 Coins and settings are saved in your browser, so each device keeps its own progress.
 
