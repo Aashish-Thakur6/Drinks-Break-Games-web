@@ -16,7 +16,9 @@ Four quick sports games for the browser, all in one place. Pick a game from the 
 ### Volleyball quick guide
 
 - **Tap to pass, set and block. Swipe to serve and spike.** Time it as the ring closes around the ball: better timing gives a better touch.
-- **Aiming a swipe:** swipe up toward the other court. The direction sets left or right, and the length sets the depth: a short swipe is a soft tip, and a very long one goes out. A marker shows where it will land while you swipe. Letting go right as the ring closes gives a perfect hit.
+- **Aiming a swipe:** swipe up toward the other court. The direction sets left or right, and the length sets the depth: a short swipe is a soft tip, and a very long one goes out. While you swipe, a dotted arc shows where the ball will land. Letting go right as the ring closes gives a perfect hit.
+- **Flick or place:** a fast flick hits harder but a little less accurately (the preview says POWER); a smooth swipe places the ball. You can put your finger down early and flick when the ring closes.
+- **Big plays:** a perfect pass gives a quick set that is harder to block. Perfect spikes, digs, blocks and jump serves get an anime-style cut-in with a special-move name, an impact flash and comic sound words. Turn this off with **Anime effects** in Options.
 - **Serving:** choose **Float** (safe), **Jump float** (the ball wobbles) or **Jump serve** (power). Tap to toss, then swipe as the **SERVE** ring closes. On a keyboard, keys 1, 2 and 3 pick the serve, and Space plays every touch.
 - **Super Spike:** good touches fill the power bar. When it's full, your next spike is unblockable and goes at full power.
 - **Rules:** rally scoring, win by 2, up to 3 touches per side and no player touches twice in a row. Beach sets go to 21 and 3 vs 3 sets go to 25, with a deciding set to 15.
