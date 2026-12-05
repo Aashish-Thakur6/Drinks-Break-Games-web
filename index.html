@@ -34,7 +34,7 @@ body.playing #hub{display:none}body.playing #game{display:block}
 let fr=null;
 function play(g){
   home();fr=document.createElement('iframe');fr.id='game';fr.title='Game';fr.setAttribute('allow','autoplay; vibrate');
-  fr.src=g+'.html?v=202612052136';document.body.appendChild(fr);document.body.classList.add('playing');
+  fr.src=g+'.html?v=202612052156';document.body.appendChild(fr);document.body.classList.add('playing');
   try{history.pushState({g},'')}catch(e){}
 }
 function home(){if(fr){fr.remove();fr=null;}document.body.classList.remove('playing');}
