@@ -91,10 +91,10 @@ h1.t{background:linear-gradient(90deg,var(--acc),#38bdf8,var(--acc));background-
 <button id="sbk">Back</button></div>
 
 <div class="ov" id="how" style="justify-content:flex-start;padding-top:calc(24px + env(safe-area-inset-top,0px))"><h2>How to play</h2><div class="rules">
-<div>👆 <b>One tap does it.</b> Your players run to the ball by themselves. Tap when the ring closes on the ball to pass, set and hit. Better timing means a better touch.</div>
-<div>💥 <b>Spike:</b> on your third touch, your hitter runs in and takes off. Tap the spot on their court where you want the ball to go. Deep = power spike. Close to the net = soft tip (a cut shot on the beach).</div>
+<div>👆 <b>Tap to pass, set and block. Swipe to serve and spike.</b> Your players run to the ball by themselves. Time it as the ring closes on the ball: better timing means a better touch.</div>
+<div>💥 <b>Spike:</b> on your third touch, your hitter runs in and takes off. Swipe up toward their court as the ring closes. Swipe left or right to aim, and swipe longer to hit deeper. A short swipe is a soft tip; a very long swipe goes out. Letting go right as the ring closes gives a perfect spike. A plain tap just pokes the ball over.</div>
 <div>⚡ <b>Super spike:</b> good and perfect touches fill the bar under your score. When it's full, your next spike is a fireball that is very hard to dig.</div>
-<div>🏐 <b>Serves:</b> pick a serve, tap where to aim, then tap again as the ring closes on the toss. <b>Float</b> is safe. <b>Jump float</b> wobbles in the air and is hard to read. <b>Jump serve</b> is the fastest but the riskiest.</div>
+<div>🏐 <b>Serves:</b> pick a serve and tap to toss. As the ring closes on the ball, swipe up toward their court: the swipe's direction and length set where it lands (too long goes out), and letting go right on time gives a perfect serve. <b>Float</b> is safe. <b>Jump float</b> wobbles in the air and is hard to read. <b>Jump serve</b> is the fastest but the riskiest.</div>
 <div>🧱 <b>Block:</b> when the bot's hitter goes up, tap as the red ring closes.</div>
 <div>👀 <b>Leave it:</b> if a ball is going out, don't tap. If you touch it, it's your ball.</div>
 <div>📏 <b>Rules:</b> every rally scores a point. Each side gets up to 3 touches, and no player may touch the ball twice in a row. A ball on the line is in. An out ball scores for the other side of whoever touched it last. The ball must cross between the antennas. Serves can clip the net and stay in play.</div>
@@ -130,7 +130,7 @@ const BP=()=>BPL[G.lvl];
 const kitC=()=>(KITS.find(k=>k.id===S.kit)||KITS[0]).c,ballK=()=>BALLS.find(b=>b.id===S.ball)||BALLS[0];
 function shade(h,f){const n=parseInt(h.slice(1),16);let r=n>>16,gg=n>>8&255,b=n&255;r=Math.round(r*(1+f));gg=Math.round(gg*(1+f));b=Math.round(b*(1+f));return'rgb('+cl(r,0,255)+','+cl(gg,0,255)+','+cl(b,0,255)+')'}
 
-let VW,VH,dpr,F=1,OY=0,CY=9.5,CZ=18,SN=.4,CS=.9,bgc=null;
+let VW,VH,dpr,F=1,OY=0,CY=9.5,CZ=18,SN=.4,CS=.9,bgc=null,PSC=1,TUNE={cz:5.8,cy:8.6,ps:1.15,m:-.35};
 let G={mode:S.mode,Lh:8,hw:4,lvl:1,hist:[],first:'p',ub:null,netSh:0,swd:0,qs:null,pw:0,streak:0};
 let TM={p:null,b:null},st='menu',paused=false,T=0,fl=null,ball={x:0,y:1,z:0,sp:0,sq:0},poss=null,lastTouch=null,lastPl=null,serving='p',setNo=1,rally=0;
 let timers=[],pend=null,blockP=null,botBlock=null,toss=null,serveBusy=0,shake=0,hitStop=0,bt=0,fdt=0,ET=0,fx=[],pops=[],trail=[],earlyT=0,left=0,bph=null,mouse=null;
@@ -141,8 +141,9 @@ function pj(x,y,z){const ry=y-CY,rz=z-CZ,d=-ry*SN-rz*CS,uy=ry*CS-rz*SN;return[x/
 function P(x,y,z){const a=pj(x,y,z);return[VW/2+F*a[0],OY+F*a[1],F/a[2]]}
 function unP(sx,sy){const u=(sx-VW/2)/F,v=(sy-OY)/F,den=SN+v*CS;if(den<=.02)return null;const rz=CY*(v*SN-CS)/den,d=CY*SN-rz*CS;if(d<=0)return null;return{x:u*d,z:CZ+rz}}
 function rs(){dpr=Math.min(devicePixelRatio||1,2);VW=innerWidth;VH=innerHeight;cv.width=VW*dpr;cv.height=VH*dpr;
- const L=G.Lh,hw=G.hw,port=VH>VW*1.2;CZ=L+(port?6.8:10.5);CY=port?10.2:9.8;const dy=CY-.6,dz=CZ+(port?1:2.2),ln=Math.hypot(dy,dz);SN=dy/ln;CS=dz/ln;
- F=1;OY=0;const a=pj(hw+(port?.35:1.1),0,L),n=pj(0,0,L+1.6),f=pj(0,4.6,-L-1),top=port?96:86,bot=34;
+ // tall phones get a higher, closer camera so the court fills the screen instead of the sky
+ const L=G.Lh,hw=G.hw,port=VH>VW*1.2,tl=port?cl((VH/VW-1.25)/.85,0,1):0;CZ=L+(port?lerp(6.8,TUNE.cz,tl):10.5);CY=port?lerp(10.2,TUNE.cy,tl):9.8;PSC=lerp(1,TUNE.ps,tl);const dy=CY-.6,dz=CZ+(port?1:2.2),ln=Math.hypot(dy,dz);SN=dy/ln;CS=dz/ln;
+ F=1;OY=0;const a=pj(hw+(port?lerp(.35,TUNE.m,tl):1.1),0,L),n=pj(0,0,L+1.6),f=pj(0,4.6,-L-1),top=port?96:86,bot=lerp(34,64,tl);
  F=Math.min((VW-8)/(2*a[0]),(VH-top-bot)/(n[1]-f[1]));const free=(VH-top-bot)-F*(n[1]-f[1]);OY=top+free*(port?.88:.55)-F*f[1];bgc=null;cam.x=VW/2;cam.y=VH/2}
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(rs,120)});
 
@@ -221,7 +222,7 @@ function assignRecv(f){f.recv=null;f.actor=null;
  if(dist>SPD*Math.max(0,time-react)+reach){a.tx=lerp(a.x,tx,.85);a.tz=lerp(a.z,tz,.85);f.miss=a;if(side==='p')hint('Too far to reach!');return}
  f.recv=side;f.actor=a;f.tc=tc;f.ck=k;f.dive=dist>1.1&&dist>SPD*time-.4&&f.kind!=='set'&&f.kind!=='pass';f.far=dist>SPD*time+.25;if(f.far)f.tol*=.78;
  if(side==='p'){const n=(poss==='p'?TM.p.touches:0)+1;
-  hint(n===1?'Tap as the ring closes to pass. Going out? Let it go!':n===2?(S.aset?'Setting it up…':'Tap as the ring closes to set'):(G.pw>=1?'⚡ SUPER SPIKE ready! Tap their court as the ring closes':'Tap the spot on their court to spike as the ring closes'))}}
+  hint(n===1?'Tap as the ring closes to pass. Going out? Let it go!':n===2?(S.aset?'Setting it up…':'Tap as the ring closes to set'):(G.pw>=1?'⚡ SUPER SPIKE ready! Swipe at their court as the ring closes':'Swipe toward their court as the ring closes · short swipe = tip'))}}
 function setBall(p){const dx=p.x-ball.x,dy=p.y-ball.y,dz=p.z-ball.z;ball.sp+=Math.hypot(dx,dy,dz)*(fl&&fl.stype==='jump'?6:fl&&fl.wob?.3:3);ball.x=p.x;ball.y=p.y;ball.z=p.z;trail.push([p.x,p.y,p.z]);if(trail.length>10)trail.shift()}
 
 function stepFlight(dt){const f=fl;f.t+=dt;let k=f.t/f.d;
@@ -343,12 +344,12 @@ function startRally(){fl=null;pend=null;blockP=null;botBlock=null;toss=null;time
  for(const t of['p','b']){TM[t].touches=0;for(const p of TM[t].pl){p.busy=0;p.act='idle'}}
  arrange(serving,'serveS');arrange(oth(serving),'serveR');server(serving).busy=1;
  st='serve';upd();
- if(serving==='p')hint('Pick a serve, then tap their court to aim');
+ if(serving==='p')hint('Pick a serve, then tap to toss');
  else{hint('Bot is serving…');after(1500+R()*700,botServe)}}
 function botServe(){if(st!=='serve'||serving!=='b')return;const B=BP(),r=R();G.qs={tg:aimFor('p'),type:r<B.jump?'jump':r<B.jump+.25+B.place*.15?'jfloat':'float'}}
 function doServe(t,tg,type){const sv=server(t),s=sg(t),c=SV[type];serveBusy=1;sv.busy=1;sv.act='serve';sv.as=T;
  toss={sv,t0:T,dur:c.dur,type,t,tg,x0:sv.x,z0:sv.z,q:t==='b'?cl(BP().att+gs()*.18,.1,1):null,stage:0};
- snd(260,.06);if(t==='p')hint('Tap as the ring closes to hit the serve')}
+ snd(260,.06);if(t==='p')hint('Swipe toward their court as the ring closes')}
 function stepToss(){const o=toss,c=SV[o.type],el=T-o.t0,u=el/o.dur,sv=o.sv,s=sg(o.t);
  const hx=o.x0+.15*s,z1=o.z0-(c.app+.35)*s,zt=lerp(o.z0-.2*s,z1,cl(u,0,1.3));
  setBall({x:hx,y:1.45+(c.yc-1.45)*u+4*c.hh*u*(1-u),z:zt});
@@ -417,11 +418,29 @@ function press(tg){if(paused)return;
   if(dt>f.tol)return;pend={q:cl(1-Math.abs(dt)/f.tol,0,1),tap:tg};if(dt>=0)userContact()}}
 function scr(e){const r=cv.getBoundingClientRect(),z=cam.z+cam.kick;return[(e.clientX-r.left-cam.x)/z+cam.x,(e.clientY-r.top-cam.y)/z+cam.y]}
 function ptr(e){const s=scr(e);return unP(s[0],s[1])}
+/* Swipes: serves and spikes are aimed by swiping. Direction = left/right, length = depth
+   (short = tip / short serve, very long = goes out). Releasing as the ring closes = perfect. */
+let sw=null,swTrail=[],aimPrev=null;
+const atkReady=()=>st==='play'&&fl&&fl.recv==='p'&&!pend&&(poss==='p'?TM.p.touches:0)+1===3;
+const srvReady=()=>toss&&toss.t==='p'&&toss.q==null;
+function swipeTarget(dx,dy,kind){const len=Math.hypot(dx,dy);if(dy>-18||len<34)return null;
+ const df=(len-34)/(Math.min(VH,VW*1.9)*.34),L=G.Lh,base=kind==='serve'?[3.2,L-.5]:[1.3,L-.6];
+ const lz=lerp(base[0],base[1],cl(df,0,1))+Math.max(0,df-1)*5;
+ const ox=kind==='serve'?toss.x0:fpos(fl,fl.ck).x,oz=kind==='serve'?toss.z0:fpos(fl,fl.ck).z,ang=cl(Math.atan2(dx,-dy),-1.15,1.15);
+ const lat=kind==='serve'?(lz+oz)*.5:(lz+2.5)*.75;
+ return{x:cl(ox*.4+Math.tan(ang)*lat,-G.hw-3,G.hw+3),z:-lz}}
 cv.addEventListener('pointerdown',e=>{try{if(AC&&AC.state==='suspended')AC.resume()}catch(x){}
- if(st==='serve'&&serving==='p'&&!serveBusy&&!G.qs){serveTap(ptr(e));return}
+ if(paused)return;try{cv.setPointerCapture(e.pointerId)}catch(x){}
+ if(st==='serve'&&serving==='p'&&!serveBusy&&!G.qs){serveTap({x:gs()*1.2,z:-(G.Lh*.65)});return}
+ if(srvReady()||atkReady()||(st==='serve'&&serving==='p')){sw={x:e.clientX,y:e.clientY,id:e.pointerId,k:srvReady()?'serve':'spike'};swTrail=[[...scr(e),performance.now()]];return}
  press(ptr(e))});
-cv.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')mouse=scr(e)});
-cv.addEventListener('pointerleave',()=>{mouse=null});
+cv.addEventListener('pointermove',e=>{if(!sw||e.pointerId!==sw.id)return;swTrail.push([...scr(e),performance.now()]);if(swTrail.length>24)swTrail.shift();
+ const k=srvReady()?'serve':atkReady()?'spike':null;aimPrev=k?swipeTarget(e.clientX-sw.x,e.clientY-sw.y,k):null});
+function swipeEnd(e){if(!sw||e.pointerId!==sw.id)return;const dx=e.clientX-sw.x,dy=e.clientY-sw.y;sw=null;aimPrev=null;if(paused)return;
+ if(srvReady()){toss.tg=swipeTarget(dx,dy,'serve')||{x:gs()*1.2,z:-(G.Lh*.6)};serveHit();return}
+ if(atkReady()){const tg=swipeTarget(dx,dy,'spike');if(!tg){const c=fpos(fl,fl.ck);press({x:c.x*.5+gs()*.6,z:-2.2});return}press(tg)}}
+cv.addEventListener('pointerup',swipeEnd);
+cv.addEventListener('pointercancel',()=>{sw=null;aimPrev=null});
 addEventListener('keydown',e=>{if(e.key==='ArrowLeft')aim.x=-1;else if(e.key==='ArrowRight')aim.x=1;else if(e.key==='ArrowUp')aim.tip=1;
  else if(['1','2','3'].includes(e.key)){S.stype=['float','jfloat','jump'][+e.key-1];save();paintSel()}
  else if((e.key===' '||e.key==='Enter')&&!e.repeat&&st!=='menu'&&st!=='over'&&!paused){e.preventDefault();if(st==='serve'&&serving==='p'&&!serveBusy&&!G.qs)serveTap(kbTarget());else press(kbTarget())}
@@ -554,7 +573,7 @@ function drawNet(){const hw=G.hw+.55,top=NET,bot=NET-1,sh=G.netSh,wob=v=>Math.si
  const b1=P(-hw,bot,0),b2=P(hw,bot,0);g.strokeStyle='rgba(255,255,255,.6)';g.lineWidth=1.5;g.beginPath();g.moveTo(b1[0],b1[1]);g.lineTo(b2[0],b2[1]);g.stroke();
  for(const sx of[-1,1])for(let y=bot,i=0;y<top+.8;y+=.1,i++){const a=P(sx*G.hw,y,0),b=P(sx*G.hw,y+.1,0);g.strokeStyle=i%2?'#ffffff':'#e5484d';g.lineWidth=Math.max(2,.04*a[2]);g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke()}}
 function drawShadow(x,z,y,r){const beach=G.mode==='beach',p=P(x+(beach?-.18-y*.25:0),0,z),s=p[2],k=1/(1+y*.35);if(!(s>0))return;g.fillStyle='rgba(30,15,0,'+(.3*k)+')';g.beginPath();g.ellipse(p[0],p[1],r*s*k*(beach?1.3:1),r*.36*s*k,beach?-.08:0,0,7);g.fill()}
-function drawPl(p){const b=P(p.x,p.y,p.z),s=b[2];if(!(s>0))return;const m=v=>v*s,me=p.t==='p',col=me?kitC():'#2563eb',fx_=me?1:-1;
+function drawPl(p){const b=P(p.x,p.y,p.z),s=b[2]*PSC;if(!(s>0))return;const m=v=>v*s,me=p.t==='p',col=me?kitC():'#2563eb',fx_=me?1:-1;
  const A=p.act,at=T-p.as,ready=fl&&fl.actor===p&&fl.recv&&A==='idle',air=p.y>.03;let cr=ready?.2:0;
  let hip,sh,hd,hl,hr,rot=0,tx=0,tuck=0,hu=0;
  const run=p.mv>.15&&!air,ph=p.ph;let l1=run?Math.max(0,Math.sin(ph))*.24:0,l2=run?Math.max(0,-Math.sin(ph))*.24:0;
@@ -612,7 +631,7 @@ function drawPl(p){const b=P(p.x,p.y,p.z),s=b[2];if(!(s>0))return;const m=v=>v*s
  if(!me&&s>12&&A!=='dive'){g.fillStyle='#1a1a1a';g.beginPath();g.arc(-m(.045),-m(hd-.01),Math.max(.8,m(.018)),0,7);g.arc(m(.045),-m(hd-.01),Math.max(.8,m(.018)),0,7);g.fill()}
  if(beach&&!me){g.fillStyle='#1e40af';g.fillRect(-m(.14),-m(hd+.1),m(.28),m(.04))}
  g.restore()}
-function drawBall(){const b=P(ball.x,ball.y,ball.z);if(!(b[2]>0))return;const r=Math.max(2.5,BR*b[2]),k=ballK();
+function drawBall(){const b=P(ball.x,ball.y,ball.z);if(!(b[2]>0))return;const r=Math.max(2.5,BR*b[2]*PSC),k=ballK();
  let ang=0,sp=0;if(trail.length>1){const a=P(...trail[trail.length-2]);ang=Math.atan2(b[1]-a[1],b[0]-a[0]);sp=Math.hypot(b[1]-a[1],b[0]-a[0])}
  if(fl&&(fl.kind==='spike'||fl.stype==='jump'||fl.fire)&&trail.length>2){g.lineCap='round';for(let i=1;i<trail.length;i++){const a=P(...trail[i-1]),c=P(...trail[i]);g.strokeStyle=fl.fire?'rgba(255,150,40,'+(i/trail.length*.7)+')':'rgba(255,240,200,'+(i/trail.length*.5)+')';g.lineWidth=r*(fl.fire?2:1.4)*i/trail.length;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(c[0],c[1]);g.stroke()}}
  if(fl&&fl.fire){const gr=g.createRadialGradient(b[0],b[1],r*.5,b[0],b[1],r*3.2);gr.addColorStop(0,'rgba(255,200,60,.7)');gr.addColorStop(1,'rgba(255,80,20,0)');g.fillStyle=gr;g.beginPath();g.arc(b[0],b[1],r*3.2,0,7);g.fill()}
@@ -633,8 +652,11 @@ function drawRings(){
  const f=fl;if(!f||st!=='play')return;
  if(f.recv==='p'&&!pend&&!(S.aset&&f.kind==='pass')){const rem=f.tc-f.t;if(rem<950&&rem>-f.tol){const n=(poss==='p'?TM.p.touches:0)+1;ring(fpos(f,f.ck),rem,f.tol,n===3&&G.pw>=1?'#ff9a3d':'#4ade80',n===3?(G.pw>=1?'⚡ SUPER':'SPIKE'):null)}}
  if(f.by==='b'&&f.kind==='set'&&f.recv==='b'&&G.ub&&!blockP){const rem=f.tc-250-f.t;if(rem<950&&rem>-200)ring({x:f.E[0],y:f.E[1],z:f.E[2]},rem,200,'#ff6b6b','BLOCK')}}
-function drawReticle(){if(!bt||!mouse)return;const t=unP(mouse[0],mouse[1]);if(!t||t.z>-.2)return;const p=P(t.x,0,t.z),s=p[2],a=.6+Math.sin(T/70)*.3;
- g.strokeStyle='rgba(255,80,60,'+a+')';g.lineWidth=2.5;g.beginPath();g.ellipse(p[0],p[1],.45*s,.17*s,0,0,7);g.stroke();g.beginPath();g.moveTo(p[0]-.65*s,p[1]);g.lineTo(p[0]+.65*s,p[1]);g.moveTo(p[0],p[1]-.25*s);g.lineTo(p[0],p[1]+.25*s);g.stroke()}
+function drawSwipe(){const now=performance.now();swTrail=swTrail.filter(p=>now-p[2]<260);if(swTrail.length<2)return;g.lineCap='round';
+ for(let i=1;i<swTrail.length;i++){const a=swTrail[i-1],b=swTrail[i],u=i/swTrail.length;g.strokeStyle='rgba(255,255,255,'+(u*.75)+')';g.lineWidth=2+u*7;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke()}}
+function drawReticle(){if(!aimPrev)return;const t=aimPrev,p=P(t.x,0,t.z),s=p[2],a=.65+Math.sin(T/70)*.3,out=!inCourt(t.x,t.z);
+ if(!(s>0))return;g.fillStyle=out?'rgba(255,80,60,.95)':'rgba(255,255,255,.95)';g.font='800 12px system-ui,sans-serif';g.textAlign='center';g.fillText(out?'OUT':-t.z<3?'TIP':'',p[0],p[1]-.4*s);
+ g.strokeStyle=out?'rgba(255,80,60,'+a+')':'rgba(255,210,63,'+a+')';g.lineWidth=2.5;g.beginPath();g.ellipse(p[0],p[1],.45*s,.17*s,0,0,7);g.stroke();g.beginPath();g.moveTo(p[0]-.65*s,p[1]);g.lineTo(p[0]+.65*s,p[1]);g.moveTo(p[0],p[1]-.25*s);g.lineTo(p[0],p[1]+.25*s);g.stroke()}
 function drawMarker(){const f=fl;if(!S.mark||!f||st!=='play'||f.by!=='b'||f.kind==='pass'||f.kind==='set'||f.net==='fault')return;
  const L=fpos(f,f.kl);if(L.z<0)return;const p=P(L.x,0,L.z),s=p[2],a=.45+Math.sin(T/120)*.2;
  g.strokeStyle='rgba(255,255,255,'+a+')';g.lineWidth=2;g.beginPath();g.ellipse(p[0],p[1],.4*s,.14*s,0,0,7);g.stroke();
@@ -665,7 +687,7 @@ function draw(){g.setTransform(dpr,0,0,dpr,0,0);if(!bgc)buildBg();
  drawShadow(ball.x,ball.z,ball.y,.13);drawMarker();drawReticle();drawBallGuide();
  const L=all.map(p=>[p.z,()=>drawPl(p)]);L.push([0,drawNet]);L.push([ball.z,drawBall]);
  L.sort((a,b)=>a[0]-b[0]);for(const e of L)e[1]();
- drawFx();drawRings();drawPops();g.restore()}
+ drawFx();drawRings();drawSwipe();drawPops();g.restore()}
 
 /* ---------- HUD ---------- */
 let lastScore=[0,0];
