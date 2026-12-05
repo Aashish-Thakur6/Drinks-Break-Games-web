@@ -1,0 +1,52 @@
+# Drinks Break Games
+
+Four quick sports games for the browser, all in one place. Pick a game from the menu and play. It works on phones, tablets and computers, and there's nothing to install.
+
+**▶ Play now:** https://aashish-thakur6.github.io/Drinks-Break-Games-web/
+
+## Games
+
+| Game | What it is |
+| --- | --- |
+| 🏏 **Gully Cricket** | 3D street cricket. Chase the target before mummy calls you home. |
+| 🎯 **Drinks Break Cricket** | Flick the ball onto the scoring board. Play a friend or the bot. |
+| 🏸 **Drinks Break Badminton** | Rally against the bot, win coins and take on the tournament. |
+| 🏐 **Drinks Break Volleyball** | Beach 2v2 or indoor 3 vs 3. Pass, set, spike and block with one tap. |
+
+### Volleyball quick guide
+
+- **Every touch is a timed tap.** Tap as the ring closes around the ball. Better timing gives a better pass, set or spike.
+- **Serving:** choose **Float** (safe), **Jump float** (the ball wobbles) or **Jump serve** (power). Tap the other team's court to aim, then tap again when the **SERVE** ring closes. On a keyboard, keys 1, 2 and 3 pick the serve.
+- **Super Spike:** good touches fill the power bar. When it's full, your next spike is unblockable and goes at full power.
+- **Rules:** rally scoring, win by 2, up to 3 touches per side and no player touches twice in a row. Beach sets go to 21 and 3 vs 3 sets go to 25, with a deciding set to 15.
+- Slow-motion spikes can be turned off in **Options**.
+
+Coins and settings are saved in your browser, so each device keeps its own progress.
+
+## Files
+
+| File | Contents |
+| --- | --- |
+| `index.html` | The game picker (home page) |
+| `gully.html` | Gully Cricket |
+| `dbc.html` | Drinks Break Cricket |
+| `dbb.html` | Drinks Break Badminton |
+| `dbv.html` | Drinks Break Volleyball |
+
+Each game is a single self-contained HTML file. Gully Cricket loads three.js and a Google Font from a CDN, so it needs an internet connection.
+
+## Run it on your own computer
+
+Open `index.html` through a local web server (some browsers block the game frames if you open the file directly):
+
+```
+python -m http.server 8080
+```
+
+Then go to http://localhost:8080/. Other devices on the same Wi-Fi can use `http://<this computer's IP>:8080/`.
+
+## Updating the live site
+
+1. Replace the changed `.html` files in this folder.
+2. In GitHub Desktop, write a short summary, click **Commit to main**, then **Push origin**.
+3. GitHub Pages updates the site within a minute or two. Refresh the page to see the changes.
