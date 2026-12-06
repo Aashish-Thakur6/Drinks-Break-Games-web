@@ -110,12 +110,14 @@ h1.t{background:linear-gradient(90deg,var(--acc),#38bdf8,var(--acc));background-
 <div class="ov" id="pause"><h2>Paused</h2><button class="big" id="pr">Resume</button><button id="pq">Quit to menu</button></div>
 <div class="ov" id="over"><h1 id="ot"></h1><div id="os" class="lab" style="font-size:15px;white-space:pre-line"></div><div class="row"><button class="big" id="again">Rematch</button><button id="home">Menu</button></div></div>
 
+<script src="shared.js?v=202612071200"></script>
 <script>
 (function(){
 const $=i=>document.getElementById(i),cv=$('cv'),g=cv.getContext('2d');
 const R=Math.random,cl=(a,b,c)=>Math.max(b,Math.min(c,a)),lerp=(a,b,t)=>a+(b-a)*t,gs=()=>(R()+R()+R()-1.5)*1.15;
 let S={coins:0,own:{classic:1,orange:1},ball:'classic',kit:'orange',mode:'beach',lvl:1,len:1,snd:1,vib:1,mark:1,aset:1,anim:1,cs:1,stype:'float',wins:0,played:0};
 try{const s=JSON.parse(localStorage.getItem('dbv')||'null');if(s)S=Object.assign(S,s)}catch(e){}
+if(window.DBG)DBG.bind(S); // coins are shared by every Drinks Break game
 const save=()=>{try{localStorage.setItem('dbv',JSON.stringify(S))}catch(e){}};
 const BALLS=[{id:'classic',n:'Classic',a:'#ffd23f',b:'#2f6fde',p:0},{id:'stripe',n:'Beach stripes',a:'#ffffff',b:'#e5484d',p:40},{id:'gold',n:'Gold',a:'#f5b301',b:'#fff1a8',p:90},{id:'neon',n:'Neon',a:'#39ff88',b:'#ff3dc8',p:160}];
 const KITS=[{id:'orange',n:'Sunset orange',c:'#ff7a1a',p:0},{id:'teal',n:'Ocean teal',c:'#12b5a5',p:40},{id:'purple',n:'Royal purple',c:'#8b5cf6',p:80},{id:'pink',n:'Hot pink',c:'#ec4899',p:120}];

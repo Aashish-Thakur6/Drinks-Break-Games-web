@@ -75,6 +75,7 @@ body.fire::after{box-shadow:inset 0 0 90px rgba(255,100,0,.55)}
 <div>🎯 <b>Target practice:</b> 10 balls. Pop balloons, smash matkas, knock down cans. Hits on back-to-back balls build a x2 and x3 combo. The glowing window is +50, any other window costs −20.</div>
 <div>👵 Random chaos: aunty, mummy’s calls, power cuts, free hits.</div></div><button id="hb">Back</button></div>
 <div class="ov" id="over" style="background:rgba(28,19,12,.9);color:#fff"><h1 id="ot"></h1><div class="lab" id="os" style="color:#f3dfc7;font-size:15px;white-space:pre-line"></div><div class="row"><button class="big" id="again">Play again</button><button id="home">Menu</button></div></div>
+<script src="shared.js?v=202612071200"></script>
 <script>
 (function(){
 const $=i=>document.getElementById(i),R=Math.random,cl=(a,b,c)=>Math.max(b,Math.min(c,a)),lerp=(a,b,t)=>a+(b-a)*t,pick=a=>a[R()*a.length|0];
@@ -82,6 +83,8 @@ if(!window.THREE){document.body.insertAdjacentHTML('beforeend','<div class="ov o
 const T=THREE,cv=$('cv');
 let S={best:0,wins:0,tbest:0,ebest:0,gully:-1,lvl:1};try{Object.assign(S,JSON.parse(localStorage.getItem('gully')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('gully',JSON.stringify(S))}catch(e){}};
+// coins go to the wallet shared by every Drinks Break game; returns the line for the result card
+const earn=n=>{n=Math.max(0,Math.floor(n));if(!n||!window.DBG)return'';DBG.add(n);return'\n+'+n+' coins 🪙'};
 const LV=[['Gali ka bacha',18,1500],['Mohalla star',26,1250],['Colony captain',34,1000]],NM=['Gupta aunty','Sharma ji','Verma uncle','Mishra ji'];
 const CALLS=['Beta, dahi leke aa jao abhi.','Papa ka charger kahan rakha hai?','WiFi ka password kya hai?','Kal raat fridge se mithai tune khayi thi na?','Mausi ki beti ke liye photo bhej, rishta dekhna hai.','Gas wala aaya hai, 2 minute mein ghar aa.','Hello? Hello? Awaaz aa rahi hai? Toh jaldi aa.','Tu ghar pe cooker ki seeti gin ke aa.'];
 const C={six:['Sixer! Poori gali ne tali bajayi.','Seedha chhat par! Ball gayi.'],four:['Deewar se takra ke chauka!','Tappa padke gayi, four!'],run:['Bhaag bhaag, run mil gaya.','Chori chori single.'],dot:['Kuch nahi hua, dot.','Ball wahin gir gayi.'],bowl:['Bowled! Eent gir gayi.','Seedha ghar bhej diya.'],catch:['One tip one hand! Out!','Chhote ne pakad liya, out hai bhai.'],win:['Khidki toot gayi! Out hai!','Kaanch toota, ab chappal padegi!']};
@@ -207,8 +210,8 @@ function free(){G.free=1;upd();say('Chhote ne “no ball” chilla diya: FREE HI
 function bowl(){const t=pick(TY),L=R()<.4?0:(R()<.5?-1:1);ball={t,L,xt:L*1.3+(R()-.5)*.4,cvs:t.cv*(R()<.5?-1:1),pb:t.pb,hc:t.hc,dur:LV[S.lvl][2]*t.d*(.85+R()*.3)*(MODE==='endless'?Math.max(.55,1-G.balls*.012):1),t0:performance.now()+RU};st='fly';upd();
  if(G.dark)$('dk').style.display='block';hint(t.hi?'Swipe fast to hook it':t.flat?'Keep it low':'Swipe when the ball hits the ring');tag(t.n,'#fff',.22)}
 function end(w){st='over';document.body.classList.remove('fire');
- if(MODE==='endless'){if(G.runs>S.ebest)S.ebest=G.runs;save();$('best').textContent='Best: '+S.best+' runs · Wins: '+S.wins+' · Target: '+S.tbest+' · Unlimited: '+S.ebest;$('ot').textContent='Innings khatam! 🏏';$('os').textContent=G.runs+' runs in '+G.balls+' balls\nBest '+S.ebest;if(G.runs>=50)spawn(new T.Vector3(0,6,-4),[0xffd23f,0xff8a3d,0x4ad1ff,0xffffff,0xff6b6b],90,9,6);setTimeout(()=>show('over'),1000);return}if(G.runs>S.best)S.best=G.runs;if(w)S.wins++;save();$('best').textContent='Best: '+S.best+' runs · Wins: '+S.wins+' · Target: '+S.tbest+' · Unlimited: '+S.ebest;
- $('ot').textContent=w?'Jeet gaye! 🏆':'Haar gaye 😔';$('os').textContent=G.runs+'/'+G.w+' vs target '+G.t+'\n'+(w?'Colony mein tumhara naam chalega.':'Mummy ne ghar bula liya.');if(w)spawn(new T.Vector3(0,6,-4),[0xffd23f,0xff8a3d,0x4ad1ff,0xffffff,0xff6b6b],90,9,6);setTimeout(()=>show('over'),1100)}
+ if(MODE==='endless'){if(G.runs>S.ebest)S.ebest=G.runs;save();$('best').textContent='Best: '+S.best+' runs · Wins: '+S.wins+' · Target: '+S.tbest+' · Unlimited: '+S.ebest;$('ot').textContent='Innings khatam! 🏏';$('os').textContent=G.runs+' runs in '+G.balls+' balls\nBest '+S.ebest+earn(G.runs/3);if(G.runs>=50)spawn(new T.Vector3(0,6,-4),[0xffd23f,0xff8a3d,0x4ad1ff,0xffffff,0xff6b6b],90,9,6);setTimeout(()=>show('over'),1000);return}if(G.runs>S.best)S.best=G.runs;if(w)S.wins++;save();$('best').textContent='Best: '+S.best+' runs · Wins: '+S.wins+' · Target: '+S.tbest+' · Unlimited: '+S.ebest;
+ $('ot').textContent=w?'Jeet gaye! 🏆':'Haar gaye 😔';$('os').textContent=G.runs+'/'+G.w+' vs target '+G.t+'\n'+(w?'Colony mein tumhara naam chalega.':'Mummy ne ghar bula liya.')+earn(G.runs/2+(w?25:0));if(w)spawn(new T.Vector3(0,6,-4),[0xffd23f,0xff8a3d,0x4ad1ff,0xffffff,0xff6b6b],90,9,6);setTimeout(()=>show('over'),1100)}
 // ---- target practice
 const TC=[0xd6336c,0xffd23f,0x4dabf7,0x2fb59a,0xff922b,0x9775fa];
 function rmT(t){sc.remove(t.m);t.str&&sc.remove(t.str)}
@@ -233,7 +236,7 @@ function tstep(s){
 function tfin(){sim=null;const h=tHits,m=Math.min(3,1+(G.combo||0));let g=tPts;if(h>1)g+=10*(h-1);const gm=g>0?g*m:g;G.combo=h>0?Math.min(3,(G.combo||0)+1):0;G.score=Math.max(0,G.score+gm);G.balls++;
  say(h?(h>1?'CHAIN x'+h+'! ':'Nishana laga! ')+'+'+gm+(m>1?' (x'+m+' combo)':''):'Nishana chuka! Combo gaya',h?'#ffd23f':'#ff8a8a');if(h){cheer=1.6;noise(.8,.25,900);if(h>1)ts=.35}tHits=0;tPts=0;st='res';upd();setTimeout(tnext,1800)}
 function tend(){st='over';if(G.score>S.tbest)S.tbest=G.score;save();$('best').textContent='Best: '+S.best+' runs · Wins: '+S.wins+' · Target: '+S.tbest+' · Unlimited: '+S.ebest;
- $('ot').textContent=G.score>=150?'Nishanebaaz! 🎯':'Achha nishana 🎯';$('os').textContent='Score '+G.score+'\nBest '+S.tbest;if(G.score>=100)spawn(new T.Vector3(0,6,-4),[0xffd23f,0xff8a3d,0x4ad1ff,0xffffff,0xff6b6b],90,9,6);setTimeout(()=>show('over'),1100)}
+ $('ot').textContent=G.score>=150?'Nishanebaaz! 🎯':'Achha nishana 🎯';$('os').textContent='Score '+G.score+'\nBest '+S.tbest+earn(G.score/10);if(G.score>=100)spawn(new T.Vector3(0,6,-4),[0xffd23f,0xff8a3d,0x4ad1ff,0xffffff,0xff6b6b],90,9,6);setTimeout(()=>show('over'),1100)}
 function mover(g,tx,tz,spd,dt,ph){const dx=tx-g.position.x,dz=tz-g.position.z,d=Math.hypot(dx,dz);
  if(d>.08){const m=Math.min(d,spd*dt);g.position.x+=dx/d*m;g.position.z+=dz/d*m;let a=Math.atan2(dx,dz)-g.rotation.y;a=Math.atan2(Math.sin(a),Math.cos(a));g.rotation.y+=a*Math.min(1,dt*10)}
  const k=d>.08?.35+spd*.12:0,w=Math.sin(ph*(spd>2.5?1.6:1));g.lL.rotation.x=w*k*1.6;g.lR.rotation.x=-w*k*1.6;g.aL.rotation.x=-w*k*1.3;g.aR.rotation.x=w*k*1.3;return d}

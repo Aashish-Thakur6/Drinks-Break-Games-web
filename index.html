@@ -2,44 +2,149 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Drinks Break Games</title>
+<script src="shared.js?v=202612071200"></script>
 <style>
-:root{--bg:#171226;--panel:#251d3a;--ink:#f6efe2;--mute:#b3a8c9;--amber:#f2b134}
+:root{--bg:#171226;--panel:#251d3a;--panel2:#2e2547;--ink:#f6efe2;--mute:#b3a8c9;--amber:#f2b134;--good:#35d07f}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;user-select:none;-webkit-user-select:none}
-#hub{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:calc(24px + env(safe-area-inset-top,0px)) 16px calc(24px + env(safe-area-inset-bottom,0px));
-  background:radial-gradient(circle at 15% 10%,rgba(242,177,52,.18),transparent 45%),radial-gradient(circle at 85% 90%,rgba(53,208,127,.16),transparent 45%),var(--bg)}
-.logo{font-size:46px;letter-spacing:6px}
-h1{margin:0;font-size:30px;text-align:center;line-height:1.1}
-.sub{margin:0 0 6px;color:var(--mute);font-size:14px;text-align:center}
-.card{all:unset;box-sizing:border-box;cursor:pointer;width:100%;max-width:380px;display:flex;align-items:center;gap:14px;padding:16px;border-radius:18px;background:var(--panel);border:2px solid rgba(255,255,255,.08);box-shadow:0 6px 0 rgba(0,0,0,.35);transition:transform .12s,border-color .2s}
-.card:hover{border-color:var(--c)}
+button{font:inherit;color:inherit}
+#hub{min-height:100%;display:flex;flex-direction:column;align-items:center;padding:calc(18px + env(safe-area-inset-top,0px)) 16px calc(92px + env(safe-area-inset-bottom,0px));
+  background:radial-gradient(circle at 15% 6%,rgba(242,177,52,.18),transparent 45%),radial-gradient(circle at 85% 94%,rgba(53,208,127,.14),transparent 45%),var(--bg)}
+.wrap{width:100%;max-width:420px;display:flex;flex-direction:column;gap:12px}
+.top{display:flex;align-items:center;gap:10px}
+.top h1{margin:0;font-size:22px;line-height:1.05;flex:1}
+.top h1 small{display:block;font-size:12px;color:var(--mute);font-weight:400;letter-spacing:.5px;margin-top:3px}
+.coins{display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;background:var(--panel);border:2px solid rgba(242,177,52,.45);font-weight:700;font-size:17px;white-space:nowrap}
+.coins.bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.18)}}
+.logo{font-size:30px;letter-spacing:2px}
+.note{padding:12px 14px;border-radius:14px;background:rgba(242,177,52,.12);border:1px solid rgba(242,177,52,.35);font-size:14px;line-height:1.35;display:none}
+.note.on{display:flex;align-items:center;gap:10px}
+.note button{all:unset;cursor:pointer;margin-left:auto;padding:8px 12px;border-radius:10px;background:var(--amber);color:#2a1c05;font-weight:700;white-space:nowrap}
+.lab{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--mute);margin:6px 2px -4px}
+.card{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;gap:14px;padding:14px;margin-bottom:12px;border-radius:18px;background:var(--panel);border:2px solid rgba(255,255,255,.08);box-shadow:0 6px 0 rgba(0,0,0,.35);transition:transform .12s,border-color .2s}
+.card:hover,.card.last{border-color:var(--c)}
 .card:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.35)}
-.card .ic{flex:none;width:64px;height:64px;border-radius:16px;display:grid;place-items:center;font-size:36px;background:var(--c)}
-.card b{display:block;font-size:19px}
+.card .ic{flex:none;width:60px;height:60px;border-radius:16px;display:grid;place-items:center;font-size:34px;background:var(--c)}
+.card b{display:block;font-size:18px}
 .card span{display:block;font-size:13px;color:var(--mute);margin-top:2px;line-height:1.3}
+.card em{display:block;font-style:normal;font-size:12px;color:var(--c);margin-top:4px;font-weight:700}
 .card i{margin-left:auto;font-style:normal;font-size:22px;color:var(--c)}
+.card .tag{display:inline-block;font-size:10px;letter-spacing:1px;padding:2px 6px;border-radius:6px;background:var(--c);color:#14101f;font-weight:800;vertical-align:middle;margin:0 0 0 6px}
+/* store */
+.sec{background:var(--panel);border-radius:16px;padding:12px 14px;margin-bottom:12px;border:2px solid rgba(255,255,255,.06)}
+.sec h3{margin:0 0 6px;font-size:16px;display:flex;align-items:center;gap:8px}
+.sec h3 .ic{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-size:17px;background:var(--c)}
+.sec .sub{font-size:12px;color:var(--mute);margin:8px 0 2px}
+.item{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid rgba(255,255,255,.06)}
+.item .sw{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid rgba(255,255,255,.25)}
+.item span{flex:1;font-size:15px}
+.item button{all:unset;cursor:pointer;min-width:84px;text-align:center;padding:7px 10px;border-radius:10px;background:var(--panel2);font-weight:700;font-size:14px}
+.item button.buy{background:var(--amber);color:#2a1c05}
+.item button.on{background:var(--good);color:#06240f}
+.item button.no{background:#5a2a3a;color:#ffd0d8}
+.empty{font-size:13px;color:var(--mute);padding:4px 0}
+/* tabs */
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(23,18,38,.94);border-top:1px solid rgba(255,255,255,.08);backdrop-filter:blur(6px)}
+nav button{all:unset;cursor:pointer;flex:1;max-width:200px;text-align:center;padding:10px;border-radius:12px;font-weight:700;color:var(--mute)}
+nav button.on{background:var(--panel);color:var(--ink)}
+.page{display:none;flex-direction:column;gap:12px}.page.on{display:flex}
+#toast{position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top,0px));transform:translate(-50%,-160%);transition:transform .3s;padding:10px 16px;border-radius:12px;background:var(--panel2);border:1px solid rgba(255,255,255,.15);font-weight:700;z-index:5;white-space:nowrap}
+#toast.on{transform:translate(-50%,0)}
 #game{position:fixed;inset:0;width:100%;height:100%;border:0;display:none;background:#000}
-body.playing #hub{display:none}body.playing #game{display:block}
+body.playing #hub,body.playing nav,body.playing #toast{display:none}body.playing #game{display:block}
 </style></head><body>
-<div id="hub">
-  <div class="logo">🏏🏸🏐</div>
-  <h1>Drinks Break Games</h1>
-  <p class="sub">Pick a game to play</p>
-  <button class="card" data-g="gully" style="--c:#e8590c"><div class="ic">🏏</div><div><b>Gully Cricket</b><span>3D street cricket. Chase the target before mummy calls you home.</span></div><i>▶</i></button>
-  <button class="card" data-g="dbc" style="--c:#8e5bd0"><div class="ic">🎯</div><div><b>Drinks Break Cricket</b><span>Flick the ball onto the scoring board. Play a friend or the bot.</span></div><i>▶</i></button>
-  <button class="card" data-g="dbb" style="--c:#0f9d58"><div class="ic">🏸</div><div><b>Drinks Break Badminton</b><span>Rally against the bot, win coins, take on the tournament.</span></div><i>▶</i></button>
-  <button class="card" data-g="dbv" style="--c:#38bdf8"><div class="ic">🏐</div><div><b>Drinks Break Volleyball</b><span>Beach 2v2 or 3 vs 3. Pass, set, spike and block with one tap.</span></div><i>▶</i></button>
-</div>
+<div id="hub"><div class="wrap">
+  <div class="top"><div class="logo">🏏🏸🏐</div><h1>Drinks Break Games<small>One collection · four sports</small></h1><div class="coins" id="coins">🪙 <span id="cn">0</span></div></div>
+  <div class="note" id="pool"><div id="poolT"></div><button id="poolB">Nice</button></div>
+  <div class="note" id="daily"><div>☕ <b>Drinks break!</b> Claim your daily bonus.</div><button id="dailyB">+20 🪙</button></div>
+
+  <div class="page on" id="pPlay">
+    <div class="lab">Pick a mode</div>
+    <div id="modes"></div>
+    <div class="sec" style="font-size:14px;line-height:1.45;color:var(--mute)">🪙 Every mode earns into the same wallet. Spend it on gear for any sport in the <b style="color:var(--ink)">Store</b>.</div>
+  </div>
+
+  <div class="page" id="pStore">
+    <div class="lab">Store · gear for every sport</div>
+    <div id="store"></div>
+  </div>
+</div></div>
+<nav><button class="on" data-p="pPlay">🎮 Play</button><button data-p="pStore">🛒 Store</button></nav>
+<div id="toast"></div>
 <script>
-let fr=null;
-function play(g){
-  home();fr=document.createElement('iframe');fr.id='game';fr.title='Game';fr.setAttribute('allow','autoplay; vibrate');
-  fr.src=g+'.html?v=202612062300';document.body.appendChild(fr);document.body.classList.add('playing');
-  try{history.pushState({g},'')}catch(e){}
-}
-function home(){if(fr){fr.remove();fr=null;}document.body.classList.remove('playing');}
-document.querySelectorAll('.card').forEach(c=>c.onclick=()=>play(c.dataset.g));
-addEventListener('message',e=>{if(fr&&e.source===fr.contentWindow&&e.data==='hub-home'){if(history.state&&history.state.g)history.back();else home();}});
-addEventListener('popstate',()=>{if(document.body.classList.contains('playing'))home();});
+const V='202612071200',$=i=>document.getElementById(i);
+const W=window.DBG||{coins:()=>0,add:()=>0,spend:()=>false,wallet:()=>({}),patch:()=>{}};
+const rd=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
+const wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+
+/* every sport is one mode of the collection */
+const MODES=[
+ {id:'gully',ic:'🏏',c:'#e8590c',n:'Gully Cricket',d:'3D street cricket. Chase the target before mummy calls you home.',
+  st:()=>{const s=rd('gully');return s&&(s.best||s.wins)?'Best '+(s.best||0)+' runs · '+(s.wins||0)+' wins':''}},
+ {id:'dbc',ic:'🎯',c:'#8e5bd0',n:'Flick Cricket',d:'Flick the ball onto the scoring board. Play a friend or the bot.',st:()=>''},
+ {id:'dbb',ic:'🏸',c:'#0f9d58',n:'Badminton',d:'Rally against the bot and take on the tournament.',
+  st:()=>{const s=rd('dbb');return s&&s.tw?'🏆 '+s.tw+' tournament'+(s.tw>1?'s':'')+' won':''}},
+ {id:'dbv',ic:'🏐',c:'#38bdf8',n:'Volleyball',d:'Beach 2v2 or 3 vs 3. Tap to pass, set and block; swipe to spike.',
+  st:()=>{const s=rd('dbv');return s&&s.played?(s.wins||0)+' wins in '+s.played+' matches':''}}];
+
+/* each sport's gear (same ids and prices as the in-game stores); owned and equipped items stay in that game's own save */
+const SHOP=[
+ {g:'dbv',key:'dbv',def:{own:{classic:1,orange:1},ball:'classic',kit:'orange'},groups:[
+  {k:'ball',n:'Balls',it:[['classic','Classic',0,'linear-gradient(135deg,#ffd23f 50%,#2f6fde 50%)'],['stripe','Beach stripes',40,'linear-gradient(135deg,#fff 50%,#e5484d 50%)'],['gold','Gold',90,'linear-gradient(135deg,#f5b301 50%,#fff1a8 50%)'],['neon','Neon',160,'linear-gradient(135deg,#39ff88 50%,#ff3dc8 50%)']]},
+  {k:'kit',n:'Team kits',it:[['orange','Sunset orange',0,'#ff7a1a'],['teal','Ocean teal',40,'#12b5a5'],['purple','Royal purple',80,'#8b5cf6'],['pink','Hot pink',120,'#ec4899']]}]},
+ {g:'dbb',key:'dbb',def:{own:{red:1},racket:'red'},groups:[
+  {k:'racket',n:'Rackets',it:[['red','Classic red',0,'#e5484d'],['blue','Sky blue',30,'#3b82f6'],['gold','Gold',80,'#f5b301'],['neon','Neon green',150,'#39ff88']]}]},
+ {g:'dbc',key:'cf_save',arr:1,def:{own:['kraft','red'],th:'kraft',ball:'red'},groups:[
+  {k:'th',n:'Boards',it:[['kraft','Classic board',0,'linear-gradient(135deg,#3a2d52 50%,#e8d5a8 50%)'],['night','Night board',80,'linear-gradient(135deg,#1c2a4a 50%,#cfe3ff 50%)'],['garden','Garden board',80,'linear-gradient(135deg,#27402f 50%,#e3f0c8 50%)']]},
+  {k:'ball',n:'Balls',it:[['red','Red ball',0,'#c8463d'],['white','White ball',50,'#ffffff'],['orange','Orange ball',50,'#ff8a3d']]}]},
+ {g:'gully',groups:[]}];
+
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1900)}
+function coins(b){$('cn').textContent=W.coins();if(b){const e=$('coins');e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}}
+
+function renderModes(){const last=W.wallet().last;
+ $('modes').innerHTML=MODES.map(m=>{const s=m.st();return'<button class="card'+(m.id===last?' last':'')+'" data-g="'+m.id+'" style="--c:'+m.c+'"><div class="ic">'+m.ic+'</div><div><b>'+m.n+(m.id===last?'<span class="tag">LAST PLAYED</span>':'')+'</b><span>'+m.d+'</span>'+(s?'<em>'+s+'</em>':'')+'</div><i>▶</i></button>'}).join('')}
+
+function sv(sh){const s=rd(sh.key)||{};const o=Object.assign({},sh.def,s);
+ o.own=sh.arr?Array.from(new Set(sh.def.own.concat(Array.isArray(s.own)?s.own:[]))):Object.assign({},sh.def.own,s.own||{});
+ return{s,o}}
+const owns=(sh,o,id)=>sh.arr?o.own.includes(id):!!o.own[id];
+function renderStore(){
+ $('store').innerHTML=SHOP.map(sh=>{const m=MODES.find(x=>x.id===sh.g);
+  let h='<div class="sec" style="--c:'+m.c+'"><h3><span class="ic">'+m.ic+'</span>'+m.n+'</h3>';
+  if(!sh.groups.length)return h+'<div class="empty">No gear here yet. Its runs still earn coins for the other sports.</div></div>';
+  const{o}=sv(sh);
+  sh.groups.forEach(gp=>{h+='<div class="sub">'+gp.n+'</div>';gp.it.forEach(([id,n,p,sw])=>{const own=owns(sh,o,id),on=o[gp.k]===id;
+   h+='<div class="item"><i class="sw" style="background:'+sw+'"></i><span>'+n+'</span><button data-s="'+sh.g+'" data-k="'+gp.k+'" data-id="'+id+'" class="'+(on?'on':own?'':'buy')+'">'+(on?'Equipped':own?'Equip':'🪙 '+p)+'</button></div>'})});
+  return h+'</div>'}).join('')}
+$('store').onclick=e=>{const b=e.target.closest('button[data-s]');if(!b)return;
+ const sh=SHOP.find(x=>x.g===b.dataset.s),gp=sh.groups.find(x=>x.k===b.dataset.k),it=gp.it.find(x=>x[0]===b.dataset.id);
+ const{s,o}=sv(sh);
+ if(!owns(sh,o,it[0])){if(!W.spend(it[2])){b.textContent='Need '+(it[2]-W.coins())+' more';b.className='no';setTimeout(renderStore,1200);return}
+  if(sh.arr)o.own.push(it[0]);else o.own[it[0]]=1;toast('Unlocked '+it[1]+'!');coins(1)}
+ // write back only the store fields; the game keeps the rest of its own save
+ s.own=o.own;s[gp.k]=it[0];wr(sh.key,s);renderStore()};
+
+function refresh(){coins();renderModes();renderStore();
+ const w=W.wallet();
+ if(w.pooled>0&&!w.poolSeen){$('poolT').innerHTML='🪙 Your coins from every game are now in <b>one wallet</b>: '+w.pooled+' coins.';$('pool').classList.add('on')}
+ $('daily').classList.toggle('on',w.daily!==new Date().toDateString())}
+$('poolB').onclick=()=>{W.patch({poolSeen:1});$('pool').classList.remove('on')};
+$('dailyB').onclick=()=>{W.patch({daily:new Date().toDateString()});W.add(20);coins(1);toast('+20 coins. Enjoy the break ☕');$('daily').classList.remove('on')};
+
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p));if(b.dataset.p==='pStore')renderStore();scrollTo(0,0)});
+
+let fr=null,before=0;
+function play(g){home(1);W.patch({last:g});before=W.coins();fr=document.createElement('iframe');fr.id='game';fr.title='Game';fr.setAttribute('allow','autoplay; vibrate');
+ fr.src=g+'.html?v='+V;document.body.appendChild(fr);document.body.classList.add('playing');
+ try{history.pushState({g},'')}catch(e){}}
+function home(quiet){const was=!!fr;if(fr){fr.remove();fr=null}document.body.classList.remove('playing');
+ if(quiet)return;refresh();const d=W.coins()-before;if(was&&d>0){coins(1);toast('+'+d+' coins this session 🪙')}}
+$('modes').onclick=e=>{const c=e.target.closest('.card');if(c)play(c.dataset.g)};
+addEventListener('message',e=>{if(fr&&e.source===fr.contentWindow&&e.data==='hub-home'){if(history.state&&history.state.g)history.back();else home()}});
+addEventListener('popstate',()=>{if(document.body.classList.contains('playing'))home()});
+addEventListener('storage',()=>{if(!fr)refresh()});
+refresh();
 </script>
 </body></html>

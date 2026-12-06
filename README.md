@@ -1,17 +1,24 @@
 # Drinks Break Games
 
-Four quick sports games for the browser, all in one place. Pick a game from the menu and play. It works on phones, tablets and computers, and there's nothing to install.
+One collection of quick sports games for the browser. Every sport is a mode of the same game: one home screen, one coin wallet and one store. It works on phones, tablets and computers, and there's nothing to install.
 
 **▶ Play now:** https://aashish-thakur6.github.io/Drinks-Break-Games-web/
 
-## Games
+## Modes
 
-| Game | What it is |
+| Mode | What it is |
 | --- | --- |
 | 🏏 **Gully Cricket** | 3D street cricket. Chase the target before mummy calls you home. |
-| 🎯 **Drinks Break Cricket** | Flick the ball onto the scoring board. Play a friend or the bot. |
-| 🏸 **Drinks Break Badminton** | Rally against the bot, win coins and take on the tournament. |
-| 🏐 **Drinks Break Volleyball** | Beach 2v2 or indoor 3 vs 3 with stickman players. Tap to pass, set and block; swipe to serve and spike. |
+| 🎯 **Flick Cricket** | Flick the ball onto the scoring board. Play a friend or the bot. |
+| 🏸 **Badminton** | Rally against the bot and take on the tournament. |
+| 🏐 **Volleyball** | Beach 2v2 or indoor 3 vs 3 with stickman players. Tap to pass, set and block; swipe to serve and spike. |
+
+### Coins and the store
+
+- **One wallet:** every mode earns coins into the same wallet, shown at the top of the home screen. Gully Cricket pays half your runs (plus 25 for a win), a third of your runs in Unlimited, and a tenth of your Target score.
+- **One store:** the **Store** tab on the home screen sells gear for every sport (volleyball balls and kits, badminton rackets, flick cricket boards and balls). The in-game stores still work and use the same wallet.
+- **Daily bonus:** claim +20 coins once a day from the home screen.
+- Coins each game had saved before the collection were added together into the wallet the first time it opens.
 
 ### Volleyball quick guide
 
@@ -31,13 +38,14 @@ Four quick sports games for the browser, all in one place. Pick a game from the 
 - **Depth:** a light haze over the far court, footprints in the sand, a soft vignette, and the camera leans gently toward the ball.
 - **Beach court:** waves wash up the shore, seagulls fly overhead and the palm trees sway.
 
-Coins and settings are saved in your browser, so each device keeps its own progress.
+Coins, unlocks and settings are saved in your browser, so each device keeps its own progress.
 
 ## Files
 
 | File | Contents |
 | --- | --- |
-| `index.html` | The game picker (home page) |
+| `index.html` | The home screen: modes, wallet, daily bonus and the store for every sport |
+| `shared.js` | The shared coin wallet that every mode uses |
 | `gully.html` | Gully Cricket |
 | `dbc.html` | Drinks Break Cricket |
 | `dbb.html` | Drinks Break Badminton |

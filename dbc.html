@@ -85,13 +85,13 @@ button.alt{background:var(--panel);color:var(--cream);border:2px solid var(--cre
   <h1>Options</h1>
   <button id="bVib" class="alt">Vibration: On</button>
   <button id="bHow" class="alt">How to play</button>
-  <button id="bReset" class="alt">Reset coins and unlocks</button>
+  <button id="bReset" class="alt">Reset board and ball unlocks</button>
   <button class="alt back">Back</button>
 </div>
 
 <div id="store" class="ov pg">
   <h1>Store</h1>
-  <p class="lab">Coins: <b id="sc">0</b>. Earn runs as coins, plus 25 for a win.</p>
+  <p class="lab">Coins: <b id="sc">0</b>. Earn runs as coins, plus 25 for a win. Coins are shared by every Drinks Break game.</p>
   <div id="sl" style="display:flex;flex-direction:column;gap:8px;align-items:center;width:100%"></div>
   <button class="alt back">Back</button>
 </div>
@@ -104,6 +104,7 @@ button.alt{background:var(--panel);color:var(--cream);border:2px solid var(--cre
 <div id="turn" class="ov"><h1 id="tn"></h1><p id="ts"></p><button id="go">I’m ready</button></div>
 <div id="over" class="ov"><h1 id="ot"></h1><p id="os" style="white-space:pre-line"></p><button id="again">Rematch</button><button id="homeBtn" class="alt">Home</button></div>
 
+<script src="shared.js?v=202612071200"></script>
 <script>
 const BOUNDS=[0.30,0.50,0.68,0.84,1.0];
 const RINGS=[
@@ -129,6 +130,7 @@ const M={bot:false,level:1,overs:1,wl:1};
 // ---- Saved progress
 let P={coins:0,own:['kraft','red'],th:'kraft',ball:'red',vib:true,tut:false};
 try{Object.assign(P,JSON.parse(localStorage.getItem('cf_save')||'{}'))}catch(e){}
+if(window.DBG)DBG.bind(P); // coins are shared by every Drinks Break game
 function save(){try{localStorage.setItem('cf_save',JSON.stringify(P))}catch(e){}$('hc').textContent=P.coins;}
 function applyTheme(){COL=(TH.find(t=>t.id===P.th)||TH[0]).c;}
 
@@ -326,8 +328,8 @@ function vibLabel(){$('bVib').textContent='Vibration: '+(P.vib?'On':'Off')}
 $('bVib').onclick=()=>{P.vib=!P.vib;save();vibLabel();};
 $('bHow').onclick=()=>showTut(null);
 let rc=0;$('bReset').onclick=()=>{
-  if(!rc){rc=1;$('bReset').textContent='Tap again to confirm';setTimeout(()=>{rc=0;$('bReset').textContent='Reset coins and unlocks'},3000);return;}
-  rc=0;P.coins=0;P.own=['kraft','red'];P.th='kraft';P.ball='red';save();applyTheme();draw();$('bReset').textContent='Reset done';
+  if(!rc){rc=1;$('bReset').textContent='Tap again to confirm';setTimeout(()=>{rc=0;$('bReset').textContent='Reset board and ball unlocks'},3000);return;}
+  rc=0;P.own=['kraft','red'];P.th='kraft';P.ball='red';save();applyTheme();draw();$('bReset').textContent='Reset done';
 };
 // store
 function renderStore(){
