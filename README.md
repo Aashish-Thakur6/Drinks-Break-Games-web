@@ -26,7 +26,7 @@ Four quick sports games for the browser, all in one place. Pick a game from the 
 - **Super Spike:** good touches fill the power bar. When it's full, your next spike is unblockable and goes at full power.
 - **Rules:** rally scoring, win by 2, up to 3 touches per side and no player touches twice in a row. Beach sets go to 21 and 3 vs 3 sets go to 25, with a deciding set to 15.
 - **Dives:** when a ball is just out of reach, your player throws themselves at it.
-- **Players:** high-resolution #11 stickman sprites with frames for standing, ready, digging, setting, running, spike approach and swing, float and jump serves, blocking, diving for the ball and celebrating. Your team wears the kit colour you pick in the Store and the bot team wears blue.
+- **Players:** high-resolution stickman sprites, each wearing their own shirt number, with frames for standing, ready, digging, setting, running, spike approach and swing, float and jump serves, blocking, diving onto the sand and celebrating. Jumps crouch to take off and land, and the spike swing lands on the contact. Your team wears the kit colour you pick in the Store and the bot team wears blue.
 - **Ball:** a full-size panelled volleyball with a shadow on the sand, afterimages when it is hit hard, and a squash when it hits the ground.
 - **Depth:** a light haze over the far court, footprints in the sand, a soft vignette, and the camera leans gently toward the ball.
 - **Beach court:** waves wash up the shore, seagulls fly overhead and the palm trees sway.
