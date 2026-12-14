@@ -104,7 +104,7 @@ button.alt{background:var(--panel);color:var(--cream);border:2px solid var(--cre
 <div id="turn" class="ov"><h1 id="tn"></h1><p id="ts"></p><button id="go">I’m ready</button></div>
 <div id="over" class="ov"><h1 id="ot"></h1><p id="os" style="white-space:pre-line"></p><button id="again">Rematch</button><button id="homeBtn" class="alt">Home</button></div>
 
-<script src="shared.js?v=202612142300"></script>
+<script src="shared.js?v=202612150100"></script>
 <script>
 const BOUNDS=[0.30,0.50,0.68,0.84,1.0];
 const RINGS=[
@@ -120,7 +120,7 @@ const TH=[
 const BL=[{id:'red',n:'Red ball',p:0,c:'#c8463d'},{id:'white',n:'White ball',p:50,c:'#ffffff'},{id:'orange',n:'Orange ball',p:50,c:'#ff8a3d'}];
 let COL=TH[0].c;
 const OVER_ROPE_MAX=1.18,SWIPE_MIN=40,FLICK_WINDOW=90,MAX_SWIPE_MS=700,MIN_SPEED=0.7;
-const BN=[[.30,.20],[.18,.12],[.10,.07]];   // bot aim error std (angle in radians, distance fraction): Easy, Normal, Hard
+const BN=[[.27,.18],[.15,.1],[.075,.05]];   // bot aim error std (angle in radians, distance fraction): Easy, Normal, Hard
 const canvas=document.getElementById('c'),ctx=canvas.getContext('2d');
 const $=id=>document.getElementById(id);
 let W,H,cx,cy,rx,ry,A,dpr;
@@ -405,5 +405,5 @@ document.addEventListener('touchmove',e=>{if(e.target===canvas)e.preventDefault(
 
 applyTheme();vibLabel();save();resize();update();
 </script>
-<script>(function(){if(parent===window)return;var m=document.getElementById("home");if(!m)return;var b=document.createElement("button");b.textContent="\u2190 All games";b.style.marginTop="6px";b.onclick=function(){parent.postMessage("hub-home","*")};m.appendChild(b);})();</script></body>
+<script>(function(){if(parent===window)return;var m=document.getElementById("home");if(!m)return;var b=document.createElement("button");var inC=false;try{inC=!!parent.document.getElementById("fb")}catch(e){}b.textContent=inC?"\u2190 Back to Cricket":"\u2190 All games";b.style.marginTop="6px";b.onclick=function(){parent.postMessage("hub-home","*")};m.appendChild(b);})();</script></body>
 </html>

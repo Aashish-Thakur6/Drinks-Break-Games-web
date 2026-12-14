@@ -74,3 +74,11 @@ Then go to http://localhost:8080/. Other devices on the same Wi-Fi can use `http
 - **Gully Cricket** now uses CC0 3D art from [Kenney](https://kenney.nl): Mini Characters for the bowler, fielders and aunty (they run and bowl with real arm and leg bones), a Car Kit taxi, City Kit buildings, trees and planters, and Retro Urban asphalt, concrete and plaster textures.
 - Volleyball players are still the original sprite art; Badminton, Flick Cricket and the home screen keep their existing look.
 - All Kenney assets are CC0 (public domain): free to use, no attribution required.
+
+## Version 2.1 — gameplay and players
+
+- **Cricket is one game now.** Gully Cricket and Flick Cricket are merged: the home screen shows one **Cricket** card, and the Flick Board opens from the Gully menu.
+- **Real batsman in Gully:** a Kenney character stands at the crease with a bat. He lifts the bat as the ball comes and plays a drive, loft, pull, cut or block depending on your swipe; he slumps when he's out.
+- **Harder gully:** three new deliveries (googly, slower one, swinging yorker), the two nearest fielders chase the ball, and catches get harder to avoid at higher levels.
+- **Badminton players** are Kenney Toon Characters puppets: running legs, a racket arm that swings, lunges, shirts in each player's colour. The bot is sharper on every level and mixes in body smashes and tight net drops.
+- **Volleyball** and **Flick Board** bots are a little sharper on every level.

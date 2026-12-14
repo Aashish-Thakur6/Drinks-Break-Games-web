@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Drinks Break Games</title>
-<script src="shared.js?v=202612142300"></script>
+<script src="shared.js?v=202612150100"></script>
 <style>
 :root{--bg:#171226;--panel:#251d3a;--panel2:#2e2547;--ink:#f6efe2;--mute:#b3a8c9;--amber:#f2b134;--good:#35d07f}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -55,7 +55,7 @@ nav button.on{background:var(--panel);color:var(--ink)}
 body.playing #hub,body.playing nav,body.playing #toast{display:none}body.playing #game{display:block}
 </style></head><body>
 <div id="hub"><div class="wrap">
-  <div class="top"><div class="logo">🏏🏸🏐</div><h1>Drinks Break Games<small>One collection · four sports</small></h1><div class="coins" id="coins">🪙 <span id="cn">0</span></div></div>
+  <div class="top"><div class="logo">🏏🏸🏐</div><h1>Drinks Break Games<small>One collection · three sports</small></h1><div class="coins" id="coins">🪙 <span id="cn">0</span></div></div>
   <div class="note" id="pool"><div id="poolT"></div><button id="poolB">Nice</button></div>
   <div class="note" id="daily"><div>☕ <b>Drinks break!</b> Claim your daily bonus.</div><button id="dailyB">+20 🪙</button></div>
 
@@ -63,7 +63,7 @@ body.playing #hub,body.playing nav,body.playing #toast{display:none}body.playing
     <div class="lab">Pick a mode</div>
     <div id="modes"></div>
     <div class="sec" style="font-size:14px;line-height:1.45;color:var(--mute)">🪙 Every mode earns into the same wallet. Spend it on gear for any sport in the <b style="color:var(--ink)">Store</b>.</div>
-    <div class="sec" style="font-size:11px;color:var(--mute);opacity:.7;text-align:center">v2.0 · Gully Cricket 3D art by Kenney.nl (CC0)</div>
+    <div class="sec" style="font-size:11px;color:var(--mute);opacity:.7;text-align:center">v2.1 · Cricket and Badminton art by Kenney.nl (CC0)</div>
   </div>
 
   <div class="page" id="pStore">
@@ -81,9 +81,9 @@ const wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 
 /* every sport is one mode of the collection */
 const MODES=[
- {id:'gully',ic:'🏏',c:'#e8590c',n:'Gully Cricket',d:'3D street cricket. Chase the target before mummy calls you home.',
+ {id:'gully',ic:'🏏',c:'#e8590c',n:'Cricket',d:'Gully 3D street cricket with a real batsman, plus the Flick Board. Play the bot or a friend.',
   st:()=>{const s=rd('gully');return s&&(s.best||s.wins)?'Best '+(s.best||0)+' runs · '+(s.wins||0)+' wins':''}},
- {id:'dbc',ic:'🎯',c:'#8e5bd0',n:'Flick Cricket',d:'Flick the ball onto the scoring board. Play a friend or the bot.',st:()=>''},
+ {id:'dbc',hide:1,ic:'🎯',c:'#8e5bd0',n:'Flick Board',d:'Flick the ball onto the scoring board. Inside Cricket.',st:()=>''},
  {id:'dbb',ic:'🏸',c:'#0f9d58',n:'Badminton',d:'Rally against the bot and take on the tournament.',
   st:()=>{const s=rd('dbb');return s&&s.tw?'🏆 '+s.tw+' tournament'+(s.tw>1?'s':'')+' won':''}},
  {id:'dbv',ic:'🏐',c:'#38bdf8',n:'Volleyball',d:'Beach 2v2 or 3 vs 3. Tap to pass, set and block; swipe to spike.',
@@ -105,7 +105,7 @@ function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clear
 function coins(b){$('cn').textContent=W.coins();if(b){const e=$('coins');e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}}
 
 function renderModes(){const last=W.wallet().last;
- $('modes').innerHTML=MODES.map(m=>{const s=m.st();return'<button class="card'+(m.id===last?' last':'')+'" data-g="'+m.id+'" style="--c:'+m.c+'"><div class="ic">'+m.ic+'</div><div><b>'+m.n+(m.id===last?'<span class="tag">LAST PLAYED</span>':'')+'</b><span>'+m.d+'</span>'+(s?'<em>'+s+'</em>':'')+'</div><i>▶</i></button>'}).join('')}
+ $('modes').innerHTML=MODES.filter(m=>!m.hide).map(m=>{const s=m.st();return'<button class="card'+(m.id===last?' last':'')+'" data-g="'+m.id+'" style="--c:'+m.c+'"><div class="ic">'+m.ic+'</div><div><b>'+m.n+(m.id===last?'<span class="tag">LAST PLAYED</span>':'')+'</b><span>'+m.d+'</span>'+(s?'<em>'+s+'</em>':'')+'</div><i>▶</i></button>'}).join('')}
 
 function sv(sh){const s=rd(sh.key)||{};const o=Object.assign({},sh.def,s);
  o.own=sh.arr?Array.from(new Set(sh.def.own.concat(Array.isArray(s.own)?s.own:[]))):Object.assign({},sh.def.own,s.own||{});
