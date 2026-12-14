@@ -68,3 +68,9 @@ Then go to http://localhost:8080/. Other devices on the same Wi-Fi can use `http
 1. Replace the changed `.html` files in this folder.
 2. In GitHub Desktop, write a short summary, click **Commit to main**, then **Push origin**.
 3. GitHub Pages updates the site within a minute or two. Refresh the page to see the changes.
+
+## Version 2.0 — art update
+
+- **Gully Cricket** now uses CC0 3D art from [Kenney](https://kenney.nl): Mini Characters for the bowler, fielders and aunty (they run and bowl with real arm and leg bones), a Car Kit taxi, City Kit buildings, trees and planters, and Retro Urban asphalt, concrete and plaster textures.
+- Volleyball players are still the original sprite art; Badminton, Flick Cricket and the home screen keep their existing look.
+- All Kenney assets are CC0 (public domain): free to use, no attribution required.
